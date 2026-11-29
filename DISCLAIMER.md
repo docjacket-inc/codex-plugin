@@ -1,17 +1,17 @@
 # Disclaimer
 
-The DocJacket plugin surfaces DocJacket transaction data inside Claude. It does **not** provide legal, real-estate, lending, or compliance advice.
+The DocJacket plugin surfaces DocJacket transaction data inside Codex or ChatGPT. It does **not** provide legal, real-estate, lending, or compliance advice.
 
 ## What this plugin is
 
-- A read-only window into your DocJacket organization's transactions, key dates, contacts, and document checklists.
-- A skill library (Daily Triage, Status Reporter sub-agent) that helps your AI assistant surface what needs attention.
+- A connection to your DocJacket organization's transactions, key dates, tasks, contacts, and document checklists.
+- A skill library that helps your AI assistant look up what needs attention, create and update records, upload documents, and send emails or messages on your behalf after you confirm (where those tools require confirmation).
 
 ## What this plugin is NOT
 
 - **Legal advice.** Real-estate transactions involve contractual obligations, state-specific disclosures, and licensure requirements that vary by jurisdiction. This plugin's output is data from your DocJacket account — interpret it with your own professional judgment or consult an attorney for legal questions.
 - **A replacement for your broker, attorney, or compliance officer.** Sign-off authority for closings, contingency releases, and disclosure adequacy lives with licensed humans, not with this plugin.
-- **An auto-executor.** This plugin is read-only as of v0.2. Future versions will add drafting tools that prepare emails / task updates / key-date changes for human approval — they will **never** auto-send or auto-execute. Every write is gated on your explicit review.
+- **An auto-executor.** Write and send tools run only with the access you grant on the DocJacket consent screen. Emails and messages are shown in full and go out only after you say yes, or they wait in a DocJacket review queue if your organization reviews assistant-written emails. Tasks, dates, contacts, documents, and similar records can be created or updated when those tools are called.
 
 ## Per-state coverage
 
@@ -19,6 +19,6 @@ The `get_missing_documents` tool's baseline (Purchase Agreement, Seller Disclosu
 
 ## Liability
 
-You are responsible for what your AI assistant does with DocJacket data. Audit the [Activity Log](https://app.docjacket.com/settings/ai-access/activity) regularly. Revoke tokens you no longer use. Don't share AI access tokens.
+You are responsible for what your AI assistant does with DocJacket data. Audit the [Activity Log](https://app.docjacket.com/settings/ai-access/activity) regularly. Disconnect any assistant you no longer use in **Settings › AI Access**, and don't let anyone else sign in to DocJacket as you.
 
 For support: support@docjacket.com.

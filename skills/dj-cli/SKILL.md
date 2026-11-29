@@ -13,7 +13,7 @@ docjacket-version: 0.1.2
 
 # DocJacket via the `dj` CLI
 
-`dj` reads DocJacket through its public API. It is **read-only**: it cannot send, change, or delete anything. **Use it only when you can run shell commands and `dj --version` works; otherwise use the DocJacket MCP tools** (for example `find_transaction_by_property`, `get_next_required_actions`). Never install `dj` yourself. Installing it is the user's choice: the installer script is published at `https://cdn.docjacket.com/dj/install.sh` for them to review and run, and the API key comes from Settings › API & AI Access (set as `DJ_API_KEY`). Once it is set up, `dj auth status` confirms the key works.
+`dj` reads DocJacket through its public API. The `dj` command itself only looks up data: it cannot send, change, or delete anything. The DocJacket MCP tools in this plugin can create and update deals, contacts, tasks, and documents, upload documents, and send emails or messages after the user confirms. **Use `dj` only when you can run shell commands and `dj --version` works; otherwise use the DocJacket MCP tools** (for example `find_transaction_by_property`, `get_next_required_actions`). Never install `dj` yourself. Installing it is the user's choice: the installer script is published at `https://cdn.docjacket.com/dj/install.sh` for them to review and run, and the API key comes from Settings › API & AI Access (set as `DJ_API_KEY`). Once it is set up, `dj auth status` confirms the key works.
 
 ## The core loop
 

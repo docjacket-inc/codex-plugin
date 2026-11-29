@@ -82,7 +82,7 @@ The `summary` counts cover every qualifying item, not only the rows in `actions`
 - **Don't** call `get_transaction` to look up the address — `transactionAddress` is already on each row.
 - **Don't** call `get_next_required_actions` per transaction in a loop. One org-wide call covers everything; the `transactionId` arg is only for the rare "scope to this deal" case.
 - **Don't** summarize what was already completed or approved. Triage is about what still needs a decision.
-- **Don't** propose any writes from this skill. Triage is read-only. If the user follows up with "draft the emails" or "send these", that's a separate skill invocation (Phase 8+).
+- **Don't** propose any writes from this skill. This skill only gathers and ranks what needs attention. If the user asks to draft, create, update, or send, switch to the follow-up or execution skills, which use the plugin's write and send tools after the user confirms.
 - **Don't** flatten the buckets into one mixed list — the urgency grouping is the whole point.
 
 ## Example invocation trace
