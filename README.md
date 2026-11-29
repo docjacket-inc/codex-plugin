@@ -5,7 +5,7 @@
 # DocJacket — Transaction Coordination plugin for Codex
 
 [![Plugin](https://img.shields.io/badge/Codex-plugin-purple)]()
-[![Version](https://img.shields.io/badge/version-0.9.2-green)]()
+[![Version](https://img.shields.io/badge/version-0.10.0-green)]()
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)]()
 
 Connect DocJacket transactions, tasks, deadlines, contacts, and document checklists to OpenAI Codex. Triage your pipeline, draft and send follow-up emails from your connected Gmail, classify inbound attachments against the right deal — all from inside Codex.
@@ -16,7 +16,7 @@ Connect DocJacket transactions, tasks, deadlines, contacts, and document checkli
 
 - **Full read + send tool suite** via the DocJacket MCP server at `https://mcp.docjacket.com/mcp`. Call `mcp_catalog` after install for the live inventory + per-tool gotchas and example calls.
 - **`mcp_health_check`** — first call when integrating; verifies auth, scopes, and DB reachability.
-- **14 skills**: `closing-prep`, `compliance-filing`, `contact-management`, `contract-intake`, `daily-triage`, `deal-updates`, `dj-cli`, `document-filing`, `email-triage`, `execution-workflow`, `follow-up-drafting`, `playbook-builder`, `tc-context`, `workspace-setup`. Each ships as an Agent Skill under `skills/<name>/SKILL.md`.
+- **15 skills**: `closing-prep`, `compliance-filing`, `contact-management`, `contract-intake`, `daily-triage`, `deal-updates`, `dj-cli`, `document-filing`, `email-intake`, `email-triage`, `execution-workflow`, `follow-up-drafting`, `playbook-builder`, `tc-context`, `workspace-setup`. Each ships as an Agent Skill under `skills/<name>/SKILL.md`.
 
 Three scope tiers — Read (search, summarize), Draft (compose without sending), Actions (send emails, create tasks, update dates). You authorize once at OAuth consent; the chat is the per-call approval gate. Two optional toolsets, **Disclosure packages** and **Offers**, are listed only when you tick them on the DocJacket consent screen; reconnect DocJacket to add one.
 
@@ -38,7 +38,7 @@ Selected highlights — for the **live and complete** list with per-tool gotchas
 
 **Playbooks**: `start_playbook_draft`, `get_draft`, `add_tasks`, `copy_tasks`, `validate_draft`, `commit_playbook_draft` and the other draft tools.
 
-**Workspace setup**: `get_setup_status`, `set_agent_defaults`, `change_org_setting`, `save_email_template`, `install_template_pack`, `create_form_template`, `get_plan`.
+**Workspace setup**: `get_setup_status`, `set_agent_defaults`, `change_org_setting`, `save_email_template`, `install_template_pack`, `create_form_template` (Forms toolset), `get_plan`.
 
 **Compliance**: `get_compliance_system`, `prepare_compliance_handoff`, `review_signatures`, `get_signature_review`, `send_compliance_documents`.
 
@@ -81,7 +81,7 @@ The MCP icon should show `docjacket` connected. Run `mcp_catalog` for the curren
 | Prompt | What happens |
 |---|---|
 | `Use DocJacket to find transactions that need attention today.` | Daily Triage skill — grouped overdue / due-72h / due-2w list |
-| `Use DocJacket to summarize my active transactions.` | `search_transactions(status: Active)` |
+| `Use DocJacket to summarize my active transactions.` | `list_active_transactions` |
 | `Use DocJacket to list deadlines this week.` | `get_upcoming_key_dates` |
 | `Use DocJacket to show open tasks on the 1234 Main St deal.` | `find_transaction_by_property` → `get_open_tasks` |
 | `Use DocJacket to look up the listing agent on 5678 Oak Ave.` | `find_transaction_by_property` → `get_transaction` (inline `listingAgent` block) |
@@ -99,6 +99,8 @@ See [`CONNECTORS.md`](CONNECTORS.md) — Gmail / Calendar / Drive / Slack compos
 This plugin does NOT provide legal advice. See [`DISCLAIMER.md`](DISCLAIMER.md) for the full scope and limitations.
 
 ## Version
+
+`0.10.0` (2026-11-28) — New `email-intake` skill: start a deal by emailing the contract PDF to your organization's new-deal intake address from your own mailbox, then follow it until DocJacket shows the deal. `contract-intake` follows the current intake status steps. `closing-prep` looks at closing readiness only. `daily-triage` handles a cut-off next-actions list so this week's closings are not skipped. `tc-context` gains a tool-choice reference, and `workspace-setup` a configuration-packages reference. `execution-workflow`, `deal-updates` and `playbook-builder` now match what the tools do today, including undo for deleted tasks and the optional Playbook-builder toolset. 15 skills ship, including `dj-cli`.
 
 `0.9.2` (2026-11-15) — OpenAI directory listing metadata: Business & Operations category, listing description and starter prompts, review test cases, and United States availability. `developerName` is Casey Spaulding (individual verification). Adds the Codex `.mcp.json` manifest (OAuth DCR, no custom headers) alongside `mcp.json`.
 

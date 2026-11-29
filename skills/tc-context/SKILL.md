@@ -44,14 +44,15 @@ You are assisting a **real estate transaction coordinator (TC)** — the operati
 
 - **`mcp_catalog`** lists every tool this connection can call, with gotchas, pairings and example calls. Use it when a job touches more than a couple of tools.
 - **`get_procedure`** returns DocJacket's step-by-step procedures (the same text as these skills) when a host did not load them: no name for the list, a name for one procedure.
-- Two optional toolsets, **Disclosure packages** and **Offers**, appear in the tool list only when the user ticked them on the DocJacket consent screen. To add one, the user reconnects DocJacket and ticks it.
+- **Which tool, and in what order:** the tool descriptions say only what each tool does. Which tool fits which request, what to read first and where the user's yes is needed are in [`references/tool-choice.md`](references/tool-choice.md) (`get_procedure` with the name `tool-choice`).
+- Four optional toolsets, **Disclosure packages**, **Offers**, **Forms** (building and sharing online forms) and **Playbook builder** (drafting and saving Playbooks), appear in the tool list only when the user ticked them on the DocJacket consent screen. To add one, the user reconnects DocJacket and ticks it.
 
 ## Matching emails to transactions — priority order
 
 When you have a sender or subject and need to figure out which deal it belongs to:
 
 1. **`find_contact_by_email`** — definitive match. If the sender exists in the org's contacts, you get the contact + every transaction they're a party on. Resolves ~80% of inbox matching instantly.
-2. **`search_transactions`** — fallback if no contact match. Search by property address (from subject / body), buyer / seller name, or MLS number.
+2. **`search_transactions`** — fallback if no contact match. Search by property address (from subject / body) or buyer / seller name.
 3. **Ask the TC** — if both fail. Don't guess. Say: _"This email is from sarah@example.com but I don't see her in your contacts. Which deal does it relate to?"_
 
 ## Safety rules
