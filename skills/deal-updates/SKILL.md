@@ -45,7 +45,7 @@ Not for: key dates or the closing date (`update_key_date`), status, close-out or
 
 - Move a date: **`update_key_date`**.
 - Add key dates, rename, notes, time or location, reset a hand-set date to its calculated date, recalculate from anchors, reorder, link or unlink a task, apply or dismiss a pending date-change proposal: **`manage_key_date`** (one change per call). Dependent dates, linked tasks, reminders and scheduled emails move as they do on the deal page. It never deletes a key date.
-- A deadline was met, waived, doesn't apply, or should be reopened: **`set_key_date_outcome`** with `complete`, `waive`, `not_applicable` or `reopen` (keyDateId from `review_deal_health` or `get_key_dates`). Completing stops that date's pending reminders and scheduled emails.
+- A deadline was met, waived, doesn't apply, or should be reopened: **`set_key_date_outcome`** with `complete`, `waive`, `not_applicable` or `reopen` (keyDateId from `review_deal_health` or `get_key_dates`). Completing stops that date's pending reminders and scheduled emails and leaves its linked tasks open. Waiving or marking it not applicable also stops them and skips the date's open linked tasks, which stops those tasks' reminders; nothing is deleted, the result lists the tasks skipped, and undo reopens them.
 
 ## Tasks
 

@@ -6,7 +6,8 @@ license: MIT
 
 <!--
 docjacket-title: Set up and maintain the organization: agents, settings, templates, forms and plan
-docjacket-tools: get_setup_status propose_setup_from_evidence set_agent_defaults change_org_setting get_default_fees undo_setting_change get_contact_roles get_document_categories save_setup_item archive_setup_item get_custom_fields list_team_members list_email_templates get_email_template render_email_template get_merge_fields create_email_template save_email_template install_template_pack undo_template_change list_form_templates get_form_definition create_form_template clone_form_template add_form_template_fields get_plan get_recent_support_history
+docjacket-tools: get_setup_status propose_setup_from_evidence set_agent_defaults change_org_setting get_default_fees undo_setting_change get_contact_roles get_document_categories save_setup_item archive_setup_item get_custom_fields list_team_members list_email_templates get_email_template render_email_template get_merge_fields create_email_template save_email_template install_template_pack undo_template_change list_form_templates get_form_definition create_form_template clone_form_template add_form_template_fields get_plan get_recent_support_history prepare_configuration get_configuration_package apply_configuration undo_configuration
+docjacket-toolsets: forms
 docjacket-scopes: read actions
 docjacket-version: 1.0.0
 -->
@@ -59,12 +60,24 @@ Organization-level setup and housekeeping. These tools change how the whole orga
 
 None of these send an email.
 
+## Prepare one package for a whole setup
+
+When one request touches several things that belong together ("set up my Florida condo transactions", "when a deal goes under contract, prepare my under-contract email for the buyer, and draft that email from this text"), put them in ONE configuration package. The user approves it once; it is applied all together or not at all, and can be undone as one for 7 days.
+
+1. Gather what the user stated: the email text in their words, the status or document category that fires each rule, the roles it goes to. Never invent a state, a status or a role.
+2. **`prepare_configuration`** with a `title` and every `operations` item: `email_template` (ref, name, subject, body) and `automation_rule` (ref, action, triggerType, the trigger's field, `emailTemplateRef` to a template in the package or `emailTemplateId`, recipientRoles). For a Playbook in the same package, use the Playbook draft tools with the package's `sessionId` (see playbook-builder). The operation shapes and examples are in [`references/configuration-packages.md`](references/configuration-packages.md).
+3. Show the `preview` word for word, including its first line, which names the organization it changes and who approves it. If that is not the organization the user means, stop: they are connected to a different DocJacket account. Fix every `block` finding and prepare again with the same `sessionId`; mention each `warn`.
+4. Call **`apply_configuration`** with `sessionId` and `draftVersion` only after the user approves the preview. On `CONFIGURATION_CHANGED`, nothing was applied: prepare again and show the new preview.
+5. Offer **`undo_configuration`** until `undoUntil`. It switches created rules off, removes or archives created templates, keeps anything changed by hand since and lists it, and never touches deals or emails already sent. **`get_configuration_package`** reads a package again at any point.
+
 ## Online forms
+
+The form-authoring tools below (everything except `list_form_templates` and `get_form_definition`) need the **Forms** toolset, which the user ticks on the DocJacket consent screen when connecting. If `create_form_template` is not in your tool list, tell the user to reconnect DocJacket and tick Forms.
 
 1. **`list_form_templates`** first whenever the user names a form: every other forms tool needs the id it returns. **`get_form_definition`** reads the fields a form already has.
 2. Close to an existing form (especially a SYSTEM starter)? **`clone_form_template`** makes an editable, unpublished copy.
 3. Nothing close? **`create_form_template`** authors the whole form in one call; fields with `mapsTo` save onto the deal, the rest are captured for the inbox only.
-4. Extending a form: **`add_form_template_fields`** (additive only; check `get_form_definition` so you don't duplicate a question).
+4. Extending a form: **`add_form_template_fields`** (adds only; check `get_form_definition` so you don't duplicate a question). Fixing a field already on it: **`update_form_template_fields`** (label, required, help text, choices, show-when rules, mappings), **`remove_form_template_fields`** and **`reorder_form_template_fields`** (the whole layout, every field once). Changing the form itself (name, who fills it, welcome and completion messages, section styles, a brand-preset theme, the checklist it applies, embedding on a website): **`update_form_template`**; embedding opens the form to other websites, so say so. Switching a form off (it stops accepting responses on its links, and stays published) or on: **`set_form_template_active`**. Removing a form in any state: **`delete_form_template`**, after a preview that counts its submissions and links; to stop responses but keep the form, switch it off instead.
 
 Forms are created as drafts; a person publishes them in the form builder. Report which answers will reach the deal and which are capture-only.
 
@@ -79,7 +92,7 @@ Forms are created as drafts; a person publishes them in the form builder. Report
 
 ## Guardrails
 
-- Confirm every write first, and say whether it can be undone (7 days with `undo_setting_change` or `undo_template_change`, or not at all for `save_setup_item` and `archive_setup_item`).
+- Confirm every write first, and say whether it can be undone (7 days with `undo_setting_change`, `undo_template_change` or `undo_configuration`, or not at all for `save_setup_item` and `archive_setup_item`).
 - One setting per call; report the old and new value after each change.
 - Never invent a fee amount, a state, a merge field or a form field mapping.
 
@@ -90,10 +103,12 @@ Forms are created as drafts; a person publishes them in the form builder. Report
 | `get_setup_status` / `propose_setup_from_evidence` | Read | What to set up next; agents seen on real deals |
 | `set_agent_defaults` / `change_org_setting` / `undo_setting_change` | Actions | Agent fee or coordinator; org setting; 7-day undo |
 | `get_default_fees` / `get_contact_roles` / `get_document_categories` / `get_custom_fields` / `list_team_members` | Read | Current configuration |
-| `save_setup_item` / `archive_setup_item` | Actions | Contact roles and document categories |
+| `save_setup_item` / `archive_setup_item` | Actions | Contact roles, custom fields and document categories |
 | `list_email_templates` / `get_email_template` / `render_email_template` / `get_merge_fields` | Read | Find and preview templates and merge fields |
 | `create_email_template` / `save_email_template` / `install_template_pack` / `undo_template_change` | Actions | Change templates; 7-day undo |
 | `list_form_templates` / `get_form_definition` | Read | Find a form and its fields |
 | `create_form_template` / `clone_form_template` / `add_form_template_fields` | Actions | Build or extend a form (draft) |
 | `get_plan` | Read | Plan and limits; for plan options, point to https://www.docjacket.com/pricing |
 | `get_recent_support_history` | Read | Recent support questions and open bugs |
+| `prepare_configuration` / `get_configuration_package` | Draft / Read | One package for a whole setup, and its preview |
+| `apply_configuration` / `undo_configuration` | Actions | Apply the package after approval; 7-day undo |

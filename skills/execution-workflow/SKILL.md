@@ -7,6 +7,7 @@ license: MIT
 <!--
 docjacket-title: Send emails, create tasks, and update key dates in DocJacket
 docjacket-tools: send_client_update send_document_request send_agent_followup send_email_to_agent confirm_email_send create_tasks complete_task update_task reschedule_task reassign_task delete_tasks update_key_date add_key_dates_batch create_reminder update_reminder cancel_reminder get_reminders save_status_summary search_contacts create_contact update_contact add_contact_to_transaction create_deal_calendar_event send_key_date_invites cancel_key_date_invites list_playbooks get_playbook preview_playbook apply_playbook undo_playbook start_playbook_draft list_playbook_drafts commit_playbook_draft undo_playbook_setup
+docjacket-toolsets: playbook_builder
 docjacket-scopes: draft
 docjacket-version: 1.2.0
 -->
@@ -75,7 +76,7 @@ Show the `summary` to the user. For an email, the action is not done until `conf
 | "Put the walkthrough on my calendar" | `create_deal_calendar_event` (invites nobody) |
 | "Invite the lender and title rep to the inspection date" / "cancel those invites" | `send_key_date_invites` / `cancel_key_date_invites` |
 | "What would this Playbook add to the deal?" / "Apply it" / "Undo that" | `preview_playbook` / `apply_playbook` / `undo_playbook` |
-| "Set up a new Playbook for my team" | `start_playbook_draft`, `list_playbook_drafts`, `commit_playbook_draft`, `undo_playbook_setup` |
+| "Set up a new Playbook for my team" | `start_playbook_draft`, `list_playbook_drafts`, `commit_playbook_draft` (the Playbook builder toolset, ticked at consent), `undo_playbook_setup` |
 
 Four calls to keep close:
 
@@ -131,7 +132,7 @@ Confirm intent in chat before a `create_*` / `update_*` / `save_*` / `apply_*` c
 
 If the user's instruction is unambiguous and self-contained (*"move the inspection deadline to June 1"*), you can call the tool without a separate confirmation turn. Use judgment.
 
-`delete_tasks` is a hard delete with no undo. List the exact tasks (titles and deals) and get an explicit yes first, even when the user already asked for the deletion.
+`delete_tasks` is a hard delete with a 7-day copy: `undo_change` with the `preparedWorkId` it returns puts the tasks back with the same ids (emails it cancelled stay cancelled). List the exact tasks (titles and deals) and get an explicit yes first, even when the user already asked for the deletion.
 
 ## Retries and ids
 
@@ -297,7 +298,7 @@ Approved and on its way to Jane Doe (jane@example.com)
 
 ## Send mode is decided by the org
 
-When the customer's org is in **user-mailbox mode** (Option C), an approved email leaves through the user's connected Gmail or Outlook account, so it comes from their actual address. Otherwise it goes via Postmark with the customer's brand. You don't control this. The organization's `review_auto_emails_before_send` setting decides whether an AI-written email waits for a team member (`parked_for_review`) or comes back as a preview for the user to confirm (`awaiting_confirmation`). If a confirmed send fails because the user has user-mailbox mode but hasn't connected a mailbox, point them at Settings -> Integrations.
+An approved or confirmed email always leaves from the user's own connected Gmail or Outlook account, so it comes from their actual address (scheduled ones too). If the user has no connected mailbox, the confirm fails with `NO_CONNECTED_MAILBOX` and nothing is sent: point them at Settings -> Integrations, then preview again. The organization's `review_auto_emails_before_send` setting decides whether an AI-written email waits for a team member (`parked_for_review`) or comes back as a preview for the user to confirm (`awaiting_confirmation`).
 
 ## Migration from the old `prepare_*` / `propose_*` / `draft_*` tools
 
