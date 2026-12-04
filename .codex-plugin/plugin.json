@@ -1,6 +1,6 @@
 {
   "name": "docjacket",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "Connect your DocJacket transactions, tasks, deadlines, contacts, and contingencies to Codex and ChatGPT. Fifteen skills cover contract intake, inbox triage, document filing, morning briefings, closing prep, follow-ups, contacts, deal updates, Playbook building, workspace setup and compliance filing. Every email is shown to you in full and goes out only after you say yes (or after a team member approves it in DocJacket, if your organization reviews emails); tasks, dates and contacts update right away. Sign in to DocJacket over OAuth when you install; no token to paste. Call `mcp_catalog` after install for the live tool inventory.",
   "author": {
     "name": "DocJacket Software Inc",
@@ -106,7 +106,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "0.10.1 — Describes write and send tools accurately for the Claude directory policy. The README, disclaimer, daily-triage skill, and dj-cli skill now state that the plugin can create and update deals, contacts, tasks, and documents, upload documents, and send emails or messages on your behalf, with confirmation where those tools require it. Sign in to DocJacket over OAuth. Every email is shown in full and goes out only after the user says yes, or waits for a teammate's approval in DocJacket if the organization reviews assistant emails."
+        "release_notes": "0.10.2 — Removes the batched change-set guidance from the tc-context tool-choice reference, matching ChatGPT connections, which no longer offer those tools (OpenAI review, guideline 6.2b). Each change is made with its own tool (reschedule_task, reassign_task, update_deal, manage_note, manage_tc_fee) after the user confirms it."
       }
     }
   }

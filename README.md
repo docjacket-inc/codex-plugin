@@ -5,7 +5,7 @@
 # DocJacket — Transaction Coordination plugin for Codex
 
 [![Plugin](https://img.shields.io/badge/Codex-plugin-purple)]()
-[![Version](https://img.shields.io/badge/version-0.10.1-green)]()
+[![Version](https://img.shields.io/badge/version-0.10.2-green)]()
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)]()
 
 Connect DocJacket transactions, tasks, deadlines, contacts, and document checklists to OpenAI Codex. Triage your pipeline, draft and send follow-up emails from your connected Gmail, classify inbound attachments against the right deal — all from inside Codex.
@@ -103,6 +103,8 @@ See [`CONNECTORS.md`](CONNECTORS.md) — Gmail / Calendar / Drive / Slack compos
 This plugin does NOT provide legal advice. See [`DISCLAIMER.md`](DISCLAIMER.md) for the full scope and limitations.
 
 ## Version
+
+`0.10.2` (2026-12-03) — Removes the batched change-set guidance from the tc-context tool-choice reference, matching ChatGPT connections, which no longer offer those tools (OpenAI review, guideline 6.2b). Each change is made with its own tool (reschedule_task, reassign_task, update_deal, manage_note, manage_tc_fee) after the user confirms it.
 
 `0.10.1` (2026-11-29) — Describes write and send tools accurately for the Claude directory policy. The README, disclaimer, daily-triage skill, and `dj-cli` skill now state that the DocJacket MCP server can create and update deals, contacts, tasks, and documents, upload documents, and send emails or messages on your behalf, with confirmation where those tools require it. The `dj` command itself still only looks up data; use the MCP tools to change records or send.
 
